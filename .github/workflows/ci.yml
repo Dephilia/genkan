@@ -82,4 +82,9 @@ jobs:
         run: cargo install cargo-audit
 
       - name: Run security audit
-        run: cargo audit
+        # RUSTSEC-2026-0235 (rkyv 0.7 OOB read on archive validation): transitive
+        # via minify-html -> lightningcss -> parcel_sourcemap 2.1.2, which pins
+        # rkyv ^0.7 and has no release using the patched 0.8 line yet. Genkan only
+        # passes its own generated HTML through minify-html; no untrusted rkyv
+        # archives are parsed. Drop the ignore once parcel_sourcemap moves to rkyv 0.8.
+        run: cargo audit --ignore RUSTSEC-2026-0235
