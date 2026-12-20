@@ -472,8 +472,12 @@ impl Generator {
             return Ok(icon.to_string());
         }
 
-        // If it's an external URL, download and embed it
+        // If it's an external URL, download and embed it unless the config
+        // asks to keep external URLs as direct links.
         if icon.starts_with("http://") || icon.starts_with("https://") || icon.starts_with("//") {
+            if !self.config.image.embed_remote {
+                return Ok(icon.to_string());
+            }
             match self.download_and_embed_image(icon, target_size) {
                 Ok(embedded) => {
                     println!("Embedded external icon: {}", icon);
@@ -556,11 +560,15 @@ impl Generator {
             return Ok(Some(favicon.clone()));
         }
 
-        // If it's an external URL, download and embed it
+        // If it's an external URL, download and embed it unless the config
+        // asks to keep external URLs as direct links.
         if favicon.starts_with("http://")
             || favicon.starts_with("https://")
             || favicon.starts_with("//")
         {
+            if !self.config.image.embed_remote {
+                return Ok(Some(favicon.clone()));
+            }
             match self.download_and_embed_image(favicon, target_size) {
                 Ok(embedded) => {
                     println!("Embedded favicon: {}", favicon);
