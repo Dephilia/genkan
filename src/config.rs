@@ -228,6 +228,10 @@ pub struct ImageSettings {
     pub link_icon_size: u32,
     #[serde(default = "default_favicon_size")]
     pub favicon_size: u32,
+    /// Download external image URLs and inline them as data URIs.
+    /// Set to false to keep external URLs as direct links.
+    #[serde(default = "default_embed_remote")]
+    pub embed_remote: bool,
 }
 
 impl Default for ImageSettings {
@@ -237,6 +241,7 @@ impl Default for ImageSettings {
             social_icon_size: 128,
             link_icon_size: 128,
             favicon_size: 64,
+            embed_remote: true,
         }
     }
 }
@@ -255,6 +260,10 @@ fn default_link_icon_size() -> u32 {
 
 fn default_favicon_size() -> u32 {
     64
+}
+
+fn default_embed_remote() -> bool {
+    true
 }
 
 impl Typography {
