@@ -46,6 +46,10 @@ fn test_embed_remote_can_be_disabled() {
 
         [image]
         embed_remote = false
+
+        [[links]]
+        title = "Test Link"
+        url = "https://example.com"
     "#;
 
     let config: Config = toml::from_str(toml_str).unwrap();
