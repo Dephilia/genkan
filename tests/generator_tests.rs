@@ -97,7 +97,14 @@ fn test_external_avatar_kept_as_url_when_embed_remote_is_false() {
             show_footer: true,
             share_title: None,
         },
-        links: vec![],
+        links: vec![Link {
+            title: Some("Test".to_string()),
+            url: Some("https://example.com".to_string()),
+            icon: None,
+            description: None,
+            link_type: "block".to_string(),
+            height: None,
+        }],
         dark_mode: DarkMode::default(),
         image,
     };
